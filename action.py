@@ -567,7 +567,7 @@ def prepare_step(args):
     packages = []
 
     if not cmake_exists():
-      packages.append("cmake")
+      packages.append("cmake-core")
 
     if is_compiler_clang(compiler):
       if not run_test([compiler, "--version"]):
