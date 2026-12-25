@@ -1,0 +1,31 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "cmake-single",
+      "pattern": [
+        {
+          "regexp": "^CMake (Error|Warning)(?: \\(dev\\))?: (.+)$",
+          "severity": 1,
+          "message": 2
+        }
+      ]
+    },
+    {
+      "owner": "cmake-multi",
+      "pattern": [
+        {
+          "regexp": "^CMake (Error|Warning)(?: \\(dev\\))? at (.+):(\\d+) \\((.+)\\):$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "code": 4
+        },
+        {
+          "regexp": "^\\s+(.+)$",
+          "message": 1,
+          "loop": true
+        }
+      ]
+    }
+  ]
+}

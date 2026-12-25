@@ -38,12 +38,13 @@ apt_retry_patterns = [
 ]
 
 problem_matcher_definitions = {
-  "compile"      : { "scope": "build"  , "provides": ["compile-gcc", "compile-msvc"] },
-  "analyze-build": { "scope": "analyze", "provides": ["analyze-build"] },
-  "asan"         : { "scope": "run"    , "provides": ["asan"] },
-  "msan"         : { "scope": "run"    , "provides": ["msan"] },
-  "ubsan"        : { "scope": "run"    , "provides": ["ubsan"] },
-  "valgrind"     : { "scope": "run"    , "provides": ["valgrind-commons", "valgrind-memcheck"] }
+  "configure"    : { "scope": "configure", "provides": ["cmake-single", "cmake-multi"] },
+  "compile"      : { "scope": "build"    , "provides": ["compile-gcc", "compile-msvc"] },
+  "analyze-build": { "scope": "analyze"  , "provides": ["analyze-build"] },
+  "asan"         : { "scope": "run"      , "provides": ["asan"] },
+  "msan"         : { "scope": "run"      , "provides": ["msan"] },
+  "ubsan"        : { "scope": "run"      , "provides": ["ubsan"] },
+  "valgrind"     : { "scope": "run"      , "provides": ["valgrind-commons", "valgrind-memcheck"] }
 }
 
 # backward compatibility - use substitution to support old problem matcher names
@@ -351,6 +352,7 @@ def process_problem_matchers(problem_matcher, diagnostics):
   out = []
 
   if problem_matcher == "auto":
+    out.append("configure")
     out.append("compile")
 
     if diagnostics == "analyze-build":
@@ -698,6 +700,7 @@ def configure_step(args):
   """
 
   begin_group("Configure")
+  begin_problem_matchers(args.problem_matcher, "configure")
 
   compiler = args.compiler
   generator = args.generator
@@ -797,6 +800,7 @@ def configure_step(args):
   write_json_file(os.path.join(build_dir, actions_config_name), actions_config)
 
   end_group("Configure")
+  end_problem_matchers(args.problem_matcher, "configure")
 
 
 # Build Step
